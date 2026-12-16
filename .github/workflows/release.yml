@@ -32,3 +32,4 @@ jobs:
         with:
           files: ./artifacts/Velvet.exe
           generate_release_notes: true
+          name: "Velvet ${{ github.ref_name }}"
