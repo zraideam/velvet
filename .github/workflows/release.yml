@@ -25,7 +25,7 @@ jobs:
         run: dotnet restore Bloxstrap/Bloxstrap.csproj
 
       - name: Build
-        run: dotnet publish Bloxstrap/Bloxstrap.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o ./artifacts
+        run: dotnet publish Bloxstrap/Bloxstrap.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=None -p:DebugSymbols=false -o ./artifacts
 
       - name: Upload Release Asset
         uses: softprops/action-gh-release@v2
