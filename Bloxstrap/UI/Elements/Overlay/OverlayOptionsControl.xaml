@@ -1,0 +1,122 @@
+<UserControl x:Class="Bloxstrap.UI.Elements.Overlay.OverlayOptionsControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:controls="clr-namespace:Bloxstrap.UI.Elements.Controls"
+             xmlns:vm="clr-namespace:Bloxstrap.UI.ViewModels.Overlay"
+             xmlns:overlay="clr-namespace:Bloxstrap.UI.Elements.Overlay"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance vm:OverlayOptionsViewModel}"
+             d:DesignWidth="600">
+    <!-- PSYstrap: overlay options, shown both on the Settings "Overlay" page and in the in-game menu -->
+    <StackPanel>
+        <controls:OptionControl Header="Show counters" Description="The counters in the corner of Roblox. The menu key still works when they're off.">
+            <ui:ToggleSwitch IsChecked="{Binding Enabled, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <TextBlock Text="Counters" FontSize="19" FontFamily="{DynamicResource PsyMarkerFont}" Margin="0,14,0,0" />
+
+        <controls:OptionControl Header="FPS counter" Description="Green 55+, yellow 30+, red under 30.">
+            <ui:ToggleSwitch IsChecked="{Binding ShowFramerate, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl Header="CPS counter" Description="Left | right clicks per second.">
+            <ui:ToggleSwitch IsChecked="{Binding ShowClicksPerSecond, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl Header="Memory" Description="How much RAM Roblox is using.">
+            <ui:ToggleSwitch IsChecked="{Binding ShowMemory, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl Header="Session time" Description="How long Roblox has been open.">
+            <ui:ToggleSwitch IsChecked="{Binding ShowSessionTime, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl Header="Clock" Description="Your PC's time.">
+            <ui:ToggleSwitch IsChecked="{Binding ShowClock, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl Header="Server" Description="Player count of your server, and its region if &quot;Query server location&quot; is on in Integrations.">
+            <ui:ToggleSwitch IsChecked="{Binding ShowServer, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl Header="Playtime today" Description="How long you've played this game today.">
+            <ui:ToggleSwitch IsChecked="{Binding ShowPlaytime, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+
+        <controls:OptionControl Header="Position" Description="Which corner they go in.">
+            <ComboBox Width="160" Padding="10,5,10,5" ItemsSource="{Binding Corners, Mode=OneTime}" SelectedItem="{Binding Corner, Mode=TwoWay}">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Path=., Converter={StaticResource EnumNameConverter}}" />
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+        </controls:OptionControl>
+
+        <controls:OptionControl Header="Menu key" Description="Opens this menu in game.">
+            <ComboBox Width="160" Padding="10,5,10,5" ItemsSource="{Binding MenuKeys, Mode=OneTime}" SelectedItem="{Binding MenuKey, Mode=TwoWay}">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Path=., Converter={StaticResource EnumNameConverter}}" />
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+        </controls:OptionControl>
+
+        <TextBlock Text="Macros" FontSize="19" FontFamily="{DynamicResource PsyMarkerFont}" Margin="0,14,0,0" />
+        <overlay:MacroOptionsControl />
+
+        <TextBlock Text="Roblox" FontSize="19" FontFamily="{DynamicResource PsyMarkerFont}" Margin="0,14,0,0" />
+
+        <StackPanel Visibility="{Binding ApplyNowVisibility, Mode=OneTime}">
+            <ui:Button Margin="0,8,0,0" Icon="Server24" HorizontalAlignment="Left" Content="Hop to the smallest server of this game" Command="{Binding SmallestServerCommand}" />
+            <TextBlock Margin="2,4,0,0" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{Binding ServerHopStatus, Mode=OneWay}" />
+            <ui:Button Margin="0,8,0,0" Icon="EyeOff24" HorizontalAlignment="Left" Content="{Binding DiscordHideText, Mode=OneWay}" Command="{Binding DiscordHideCommand}" />
+            <ui:Button Margin="0,8,0,0" Icon="Globe24" HorizontalAlignment="Left" Content="Server browser (pick a server)" Command="{Binding ServerBrowserCommand}" />
+        </StackPanel>
+
+        <controls:OptionControl Header="Potato mode (disable graphics)"
+            Description="Lowest textures, no grass, no anti-aliasing, lowest detail, graphics level 1. Helps slow PCs, bad wifi and running lots of windows. Works from the next time Roblox opens.">
+            <ui:ToggleSwitch IsChecked="{Binding PotatoMode, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl Header="Cap at 60 FPS in potato mode"
+            Description="Stops every window drawing hundreds of frames nobody's looking at. Overrides the frame rate cap below while potato mode is on.">
+            <ui:ToggleSwitch IsChecked="{Binding PotatoCapFramerate, Mode=TwoWay}" IsEnabled="{Binding PotatoMode, Mode=OneWay}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl Header="Frame rate cap"
+            Description="PSYstrap sets this right before Roblox opens. Roblox only reads it on startup. Pick Custom to type any number from 5 to 1000.">
+            <StackPanel Orientation="Horizontal">
+                <ui:TextBox Width="90" Margin="0,0,8,0" Padding="8,5,8,5" PlaceholderText="FPS" Visibility="{Binding CustomFramerateVisibility, Mode=OneWay}"
+                            Text="{Binding CustomFramerate, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" AutomationProperties.Name="Custom FPS" ToolTip="Type a number, then click away or press Tab" />
+                <ComboBox Width="160" Padding="10,5,10,5" ItemsSource="{Binding FramerateCaps, Mode=OneTime}" DisplayMemberPath="Value" SelectedValuePath="Key" SelectedValue="{Binding FramerateCap, Mode=TwoWay}" />
+            </StackPanel>
+        </controls:OptionControl>
+        <TextBlock Margin="2,6,0,0" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{Binding RobloxFramerateCapText, Mode=OneWay}" />
+        <ui:Button Margin="0,8,0,0" Icon="ArrowClockwise24" Appearance="Success" HorizontalAlignment="Left"
+                   Content="Restart Roblox to apply (rejoins this server)"
+                   Command="{Binding ApplyNowCommand}" Visibility="{Binding ApplyNowVisibility, Mode=OneTime}" />
+
+        <!-- live FPS limit: changes while Roblox runs, no restart -->
+        <controls:OptionControl Header="Live FPS limit"
+            Description="Experimental. Changes Roblox's frame rate while it's running, no restart. It can only go lower than the frame rate cap above, so set that high if you want room.">
+            <StackPanel Orientation="Horizontal">
+                <ui:TextBox Width="80" Margin="0,0,8,0" Padding="8,5,8,5" PlaceholderText="FPS" Visibility="{Binding LiveLimitBoxVisibility, Mode=OneWay}"
+                            Text="{Binding LiveLimit, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" AutomationProperties.Name="Live FPS limit" ToolTip="Type a number, then click away or press Tab" />
+                <ComboBox Width="160" Padding="10,5,10,5" ItemsSource="{Binding LiveLimitModes, Mode=OneTime}" DisplayMemberPath="Value" SelectedValuePath="Key"
+                          SelectedValue="{Binding LiveLimitMode, Mode=TwoWay}" AutomationProperties.Name="Live FPS limit mode" />
+            </StackPanel>
+        </controls:OptionControl>
+
+
+        <TextBlock Margin="2,8,0,0" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Visibility="{Binding ExperimentalNoteVisibility, Mode=OneWay}"
+                   Text="Nothing to install and nothing touches Roblox. PSYstrap holds it near your number by limiting how much CPU it gets, using the FPS counter to check. Frames aren't as even as a real limiter, so it's best for AFK windows. Needs the FPS counter to work." />
+
+        <TextBlock Margin="2,6,0,0" FontSize="12" FontWeight="SemiBold" TextWrapping="Wrap" Foreground="#5FE04C" Visibility="{Binding LiveLimitStatusVisibility, Mode=OneWay}" Text="{Binding LiveLimitStatus, Mode=OneWay}" />
+    </StackPanel>
+</UserControl>

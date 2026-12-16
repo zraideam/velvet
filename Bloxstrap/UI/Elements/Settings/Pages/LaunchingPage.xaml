@@ -1,0 +1,159 @@
+<ui:UiPage x:Class="Bloxstrap.UI.Elements.Settings.Pages.LaunchingPage"
+      x:Name="LaunchingPageView"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      xmlns:controls="clr-namespace:Bloxstrap.UI.Elements.Controls"
+      xmlns:vm="clr-namespace:Bloxstrap.UI.ViewModels.Settings"
+      mc:Ignorable="d"
+      d:DataContext="{d:DesignInstance vm:LaunchingViewModel}"
+      d:DesignHeight="1200" d:DesignWidth="800"
+      Title="LaunchingPage"
+      Scrollable="True">
+    <ui:UiPage.Resources>
+        <Style x:Key="RowBorder" TargetType="Border">
+            <Setter Property="Margin" Value="0,6,0,0" />
+            <Setter Property="Padding" Value="14,8,10,8" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="Background" Value="{DynamicResource ControlFillColorDefaultBrush}" />
+        </Style>
+        <Style x:Key="Note" TargetType="TextBlock">
+            <Setter Property="Margin" Value="2,6,0,0" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorTertiaryBrush}" />
+        </Style>
+        <Style x:Key="Lead" TargetType="TextBlock" BasedOn="{StaticResource Note}">
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+        </Style>
+        <Style x:Key="Section" TargetType="TextBlock">
+            <Setter Property="Margin" Value="0,18,0,0" />
+            <Setter Property="FontSize" Value="22" />
+            <Setter Property="FontFamily" Value="{DynamicResource PsyMarkerFont}" />
+        </Style>
+    </ui:UiPage.Resources>
+
+    <StackPanel Margin="0,0,14,14">
+        <TextBlock FontSize="14" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                   Text="Games you play a lot, opening them on a timer, and shortcuts to open them. Hit Save at the bottom when you're done." />
+        <Border Height="3" Width="44" HorizontalAlignment="Left" CornerRadius="1.5" Margin="1,10,0,4" Background="{DynamicResource PsyCrownStripBrush}" />
+
+        <!-- favourites -->
+        <DockPanel Margin="0,18,0,0">
+            <ui:Button DockPanel.Dock="Right" Icon="Globe24" Content="Server browser" Command="{Binding OpenServerBrowserCommand}" />
+            <TextBlock Text="Favourites" FontSize="22" FontFamily="{DynamicResource PsyMarkerFont}" VerticalAlignment="Center" />
+        </DockPanel>
+        <TextBlock Style="{StaticResource Lead}"
+                   Text="Games and private servers you open a lot. The shortcut button puts it on your desktop with the game's icon." />
+
+        <ItemsControl ItemsSource="{Binding Favourites}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Border Style="{StaticResource RowBorder}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                                <ui:TextBox Text="{Binding Name, Mode=TwoWay}" Padding="8,4,8,4" FontWeight="Medium" />
+                                <WrapPanel Margin="0,6,0,0">
+                                    <CheckBox Margin="0,0,0,0" Content="Part of my AFK setup" IsChecked="{Binding OpenAtStartup, Mode=TwoWay}" />
+                                </WrapPanel>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                <ui:Button Icon="Play24" Content="Play" Appearance="Success"
+                                           Command="{Binding DataContext.PlayFavouriteCommand, ElementName=LaunchingPageView}" CommandParameter="{Binding}" />
+                                <ui:Button Margin="6,0,0,0" Icon="Desktop24" ToolTip="Desktop shortcut" AutomationProperties.Name="Desktop shortcut"
+                                           Command="{Binding DataContext.ShortcutCommand, ElementName=LaunchingPageView}" CommandParameter="{Binding}" />
+                                <ui:Button Margin="6,0,0,0" Icon="Globe24" ToolTip="Server browser" AutomationProperties.Name="Server browser"
+                                           Command="{Binding DataContext.ServersCommand, ElementName=LaunchingPageView}" CommandParameter="{Binding}" />
+                                <ui:Button Margin="6,0,0,0" Icon="Delete24" Appearance="Transparent" ToolTip="Remove" AutomationProperties.Name="Remove"
+                                           Command="{Binding DataContext.DeleteFavouriteCommand, ElementName=LaunchingPageView}" CommandParameter="{Binding}" />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+            <ui:TextBox Width="320" PlaceholderText="Game link, private server link or place ID" Text="{Binding NewFavourite, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+            <ui:Button Margin="10,0,0,0" Icon="Add24" Content="Add" Command="{Binding AddFavouriteCommand}" />
+            <ui:Button Margin="8,0,0,0" Icon="Games24" Content="Add the game I'm in" Command="{Binding AddCurrentGameCommand}" />
+        </StackPanel>
+        <TextBlock Style="{StaticResource Note}" Text="{Binding FavouriteStatus, Mode=OneWay}" />
+
+        <!-- afk setup -->
+        <TextBlock Text="AFK setup" Style="{StaticResource Section}" />
+        <TextBlock Style="{StaticResource Lead}"
+                   Text="Every favourite ticked &quot;Part of my AFK setup&quot; above, opened in one go, about 12 seconds apart, then the windows get tiled on your screen." />
+        <WrapPanel Margin="0,10,0,0">
+            <ui:Button Margin="0,0,8,6" Icon="Play24" Appearance="Success" Content="Open my AFK setup" Command="{Binding OpenAfkSetupCommand}" />
+            <ui:Button Margin="0,0,8,6" Icon="Desktop24" Content="Desktop shortcut for it" Command="{Binding AfkSetupShortcutCommand}" />
+        </WrapPanel>
+        <TextBlock Style="{StaticResource Note}" Text="{Binding SetupStatus, Mode=OneWay}" />
+
+        <controls:OptionControl Header="Start with Windows" Description="Opens your AFK setup after you log in, once the internet is up.">
+            <ui:ToggleSwitch IsChecked="{Binding StartWithWindows, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <!-- schedule -->
+        <TextBlock Text="Schedule" Style="{StaticResource Section}" />
+        <TextBlock Style="{StaticResource Lead}"
+                   Text="Open a favourite every day at a set time, and close it again after a while if you want. It uses Windows' Task Scheduler, so PSYstrap doesn't have to be running. Your PC has to be on (not asleep)." />
+
+        <ItemsControl ItemsSource="{Binding Schedule}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Border Style="{StaticResource RowBorder}">
+                        <WrapPanel>
+                            <CheckBox VerticalAlignment="Center" IsChecked="{Binding Enabled, Mode=TwoWay}" ToolTip="On / off" />
+                            <TextBlock Text="Open" VerticalAlignment="Center" Margin="4,0,6,0" />
+                            <ComboBox Width="220" ItemsSource="{Binding DataContext.FavouriteChoices, ElementName=LaunchingPageView}"
+                                      DisplayMemberPath="Name" SelectedValuePath="Id" SelectedValue="{Binding FavouriteId, Mode=TwoWay}" />
+                            <TextBlock Text="at" VerticalAlignment="Center" Margin="10,0,6,0" />
+                            <ui:TextBox Width="80" Text="{Binding Time, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" ToolTip="24 hour time, like 07:30 or 22:00" />
+                            <ComboBox Width="150" Margin="10,0,0,0" ItemsSource="{Binding DataContext.StopChoices, ElementName=LaunchingPageView, Mode=OneTime}"
+                                      DisplayMemberPath="Value" SelectedValuePath="Key" SelectedValue="{Binding StopAfterMinutes, Mode=TwoWay}" />
+                            <ui:Button Margin="8,0,0,0" Icon="Delete24" Appearance="Transparent" ToolTip="Remove" AutomationProperties.Name="Remove"
+                                       Command="{Binding DataContext.DeleteScheduleCommand, ElementName=LaunchingPageView}" CommandParameter="{Binding}" />
+                        </WrapPanel>
+                    </Border>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <ui:Button Margin="0,10,0,0" Icon="Add24" HorizontalAlignment="Left" Content="Add a scheduled launch" Command="{Binding AddScheduleCommand}" />
+        <TextBlock Style="{StaticResource Note}" Text="{Binding ScheduleStatus, Mode=OneWay}" />
+
+        <!-- history -->
+        <DockPanel Margin="0,18,0,0">
+            <ui:Button DockPanel.Dock="Right" Icon="ArrowClockwise24" Appearance="Transparent" ToolTip="Refresh" AutomationProperties.Name="Refresh history" Command="{Binding RefreshHistoryCommand}" />
+            <TextBlock Text="Auto-rejoin history" FontSize="22" FontFamily="{DynamicResource PsyMarkerFont}" VerticalAlignment="Center" />
+        </DockPanel>
+        <TextBlock Style="{StaticResource Lead}" Text="{Binding HistorySummary, Mode=OneWay}" />
+
+        <ItemsControl ItemsSource="{Binding History}" Margin="0,6,0,0">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Grid Margin="2,3,0,3">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="80" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="{Binding When, Mode=OneTime}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="{Binding What, Mode=OneTime}" TextWrapping="Wrap" />
+                            <TextBlock Text="{Binding Detail, Mode=OneTime}" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                        </StackPanel>
+                    </Grid>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <TextBlock Style="{StaticResource Note}" Text="Nothing yet. Auto-rejoin attempts show up here." Visibility="{Binding HistoryEmptyVisibility, Mode=OneWay}" />
+    </StackPanel>
+</ui:UiPage>
