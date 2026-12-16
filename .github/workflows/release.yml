@@ -31,5 +31,15 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: ./artifacts/Velvet.exe
-          generate_release_notes: true
           name: "Velvet ${{ github.ref_name }}"
+          body: |
+            **Velvet ${{ github.ref_name }}**
+
+            Clean Roblox bootstrapper — overlay, macros, anti-AFK, auto-rejoin, Discord RPC, multi-instance, FPS limiter.
+
+            **No telemetry · No accounts · No phone remote · No webhooks · No IP lookups**
+
+            [Download Velvet.exe](https://github.com/zraideam/velvet/releases/download/${{ github.ref_name }}/Velvet.exe)
+
+            ---
+            Requires Windows 10/11. If you already have Velvet installed, it'll update itself next launch.
